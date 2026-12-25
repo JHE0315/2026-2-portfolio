@@ -1,0 +1,33 @@
+# twolink_servo 설정. 고친 뒤 colcon build 다시 할 필요 없이 launch 로 다시 켜면 됨 (--symlink-install 일 때)
+twolink_servo:
+  ros__parameters:
+    # 로봇 치수 [m]
+    l1: 0.143            # 도면 143 mm
+    l2: 0.102            # 실제 로봇 응답으로 역산. 카메라는 아래 cam_* 로 따로
+    # 카메라 장착 (실측해서 채울 것)
+    cam_dx: 0.0          # link2 끝 -> 카메라 렌즈, link2 방향 [m]
+    cam_dy: 0.0          # link2 끝 -> 카메라 렌즈, link2 왼쪽 방향 [m]
+    cam_yaw: 0.0         # 카메라가 보는 방향 - link2 방향 [rad]
+    normal_sign: 1.0     # 마커 정면일 때 평행 오차가 ~180도로 나오면 -1.0
+    marker_topic: marker_pose
+
+    # 목표
+    distance: 0.30       # 마커-카메라 거리 [m]
+    s_min: 0.18          # 절충할 때 허용 거리 범위
+    s_max: 0.50
+    # 절충 기준: 이만큼 어긋나는 것을 같은 '비용 1'로 본다 (작을수록 그 조건을 더 지킴)
+    tol_dist: 0.03       # 거리 3 cm
+    tol_par_deg: 20.0    # 평행 20도
+    tol_move: 1.0        # 관절 이동 1 rad (팔꿈치 반대쪽으로 넘어가는 것 방지)
+    q2_min: -2.9
+    q2_max: 2.9
+
+    # 부드럽게
+    rate: 10.0           # 명령 주기 [Hz] (serial_node 가 10 Hz)
+    kp: 3.0              # 클수록 빠름, 너무 크면 흔들림
+    vmax: 1.0            # 관절 최대 속도 [rad/s]
+    deadband: 0.01       # [rad]
+    max_lead: 0.5        # 명령이 실제 각도보다 앞설 수 있는 최대 [rad]
+    filter_alpha: 0.35   # 마커 필터: 클수록 빠르지만 떨림
+    jump_thresh: 0.15    # [m]
+    marker_timeout: 0.5  # [s] 이만큼 마커가 안 보이면 제자리
